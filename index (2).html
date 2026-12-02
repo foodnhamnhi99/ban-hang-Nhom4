@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NHÂM NHI FOOD - Ăn vặt có gu, thưởng thức có chất.</title>
+    <style>
+        :root {
+            --primary-color: #d9534f;
+            --secondary-color: #f0ad4e;
+            --bg-color: #f7f2e8;
+            --text-color: #333333;
+            --card-bg: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--card-bg);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand-logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .hero-banner {
+            width: 100%;
+            max-height: 400px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .hero-banner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .about-section {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .about-section h1 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .about-section p.slogan {
+            font-style: italic;
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid var(--secondary-color);
+            padding-bottom: 0.5rem;
+            display: inline-block;
+        }
+
+        .category-grid, .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+        }
+
+        .card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .card-body {
+            padding: 1.2rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .card-title {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-color);
+        }
+
+        .card-desc {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 1rem;
+            flex-grow: 1;
+        }
+
+        .policies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1rem;
+            margin-bottom: 3rem;
+        }
+
+        .policy-card {
+            background: var(--card-bg);
+            padding: 1.2rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--secondary-color);
+        }
+
+        .policy-card h4 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        footer {
+            background-color: #333;
+            color: #fff;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-content h3 {
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+        }
+
+        .footer-content p {
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="#" class="brand-logo" id="nav-brand-name">NHÂM NHI FOOD</a>
+            <ul class="nav-links">
+                <li><a href="#about">Giới thiệu</a></li>
+                <li><a href="#categories">Danh mục</a></li>
+                <li><a href="#products">Sản phẩm</a></li>
+                <li><a href="#policies">Chính sách</a></li>
+                <li><a href="#contact">Liên hệ</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <div class="hero-banner">
+        <img id="banner-img" src="" alt="Banner">
+    </div>
+
+    <div class="container">
+        <!-- Về Thương Hiệu -->
+        <section id="about" class="about-section">
+            <h1 id="brand-name">NHÂM NHI FOOD</h1>
+            <p class="slogan" id="brand-slogan"></p>
+            <p id="brand-about"></p>
+        </section>
+
+        <!-- Danh Mục -->
+        <section id="categories">
+            <h2 class="section-title">Danh Mục Sản Phẩm</h2>
+            <div class="category-grid" id="category-container"></div>
+        </section>
+
+        <!-- Sản Phẩm -->
+        <section id="products">
+            <h2 class="section-title">Sản Phẩm Nổi Bật</h2>
+            <div class="product-grid" id="product-container"></div>
+        </section>
+
+        <!-- Chính Sách -->
+        <section id="policies">
+            <h2 class="section-title">Chính Sách & Cam Kết</h2>
+            <div class="policies-grid" id="policy-container"></div>
+        </section>
+    </div>
+
+    <!-- Footer / Liên Hệ -->
+    <footer id="contact">
+        <div class="footer-content">
+            <div>
+                <h3>NHÂM NHI FOOD</h3>
+                <p id="footer-address">Địa chỉ: </p>
+                <p id="footer-hours">Giờ mở cửa: </p>
+            </div>
+            <div>
+                <h3>Thông Tin Liên Hệ</h3>
+                <p id="footer-phone">Điện thoại: </p>
+                <p id="footer-email">Email: </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const jsonData = {
+          "brand": {
+            "name": "NHÂM NHI FOOD",
+            "slogan": "Ăn vặt có gu, thưởng thức có chất.",
+            "bannerImg": "https://i.postimg.cc/BvKp6BNR/Ap-Phich-Dac-San-Gia-Lai-Nham-Nhi.png",
+            "aboutShort": "NHÂM NHI FOOD là thương hiệu đồ ăn vặt hiện đại, tuyển chọn những món ăn quen thuộc nhưng được chăm chút từ nguyên liệu, độ giòn, gia vị cân bằng đến bao bì gọn gàng.",
+            "address": "Số 100 Nguyễn Huệ, Phường Quy Nhơn Nam, Tỉnh Gia Lai.",
+            "email": "lienhe.nhamnhifood@example.vn",
+            "phone": "0900 123 456",
+            "hours": "08:00 – 21:30 (Thứ Hai – Chủ Nhật)",
+            "bgColor": "#f7f2e8",
+            "policies": {
+              "shipping": "Giao hàng tiêu chuẩn 25.000đ cho đơn dưới 199.000đ và miễn phí vận chuyển cho đơn từ 199.000đ (hoặc khi áp dụng voucher FREESHIP hợp lệ).",
+              "return": "Hỗ trợ đổi trả miễn phí trong vòng 48 giờ nếu sản phẩm bị hư hỏng bao bì, ẩm mốc hoặc giao sai món/khối lượng.",
+              "privacy": "Thông tin họ tên, số điện thoại và địa chỉ của quý khách chỉ sử dụng cho mục đích giao nhận và tra cứu đơn hàng tại NHÂM NHI FOOD.",
+              "terms": "Đơn hàng được xác nhận sau khi nhân viên kiểm tra tồn kho. Quý khách có thể hủy đơn trực tuyến khi đơn ở trạng thái Chờ xác nhận hoặc Đã xác nhận."
+            }
+          },
+          "categories": [
+            {
+              "id": "cat-banh-trang",
+              "name": "Bánh tráng",
+              "desc": "Đủ món bánh tráng mềm dai, giòn rụm: trộn, cuốn bơ, muối tôm, sa tế tỏi.",
+              "image": "https://i.postimg.cc/rybj2b80/c211adfd-5867-458e-9089-67e91cfd5d67.png",
+              "order": 1
+            },
+            {
+              "id": "cat-hat-dinh-duong",
+              "name": "Hạt dinh dưỡng & đồ ăn vặt mặn",
+              "desc": "Đủ vị từ hạt dinh dưỡng giòn bùi (điều, mắc ca, bí xanh, hướng dương) đến đồ ăn vặt cực cuốn (đậu phộng da cá, đậu Hà Lan wasabi).",
+              "image": "https://i.postimg.cc/BnZBTGN3/Bo-suu-tap-hat-dinh-duong-ruc-ro.png",
+              "order": 2
+            },
+            {
+              "id": "cat-trai-cay-say",
+              "name": "Trái cây sấy & mứt",
+              "desc": "Tuyển tập mít sấy, xoài sấy dẻo, chuối sấy, khoai lang mix, dâu tằm, vỏ bưởi và mứt gừng 100% tự nhiên, không chất bảo quản.",
+              "image": "https://i.postimg.cc/fWBL3n3b/Anh-Chat-GPT-20-47-17-30-thg-11-2026.png",
+              "order": 3
+            },
+            {
+              "id": "cat-dac-san",
+              "name": "Đặc sản vùng miền & bánh kẹo",
+              "desc": "Tinh hoa quà quê Bình Định, Gia Lai, Hà Nội, Nam Định, Hà Tĩnh",
+              "image": "https://i.postimg.cc/pTgtjCtY/97522ee8-d16f-4a2a-bad5-85474694cf39.png",
+              "order": 4
+            }
+          ],
+          "products": [
+            {
+              "id": "sp-01",
+              "name": "Bánh tráng sốt me",
+              "categoryId": "cat-banh-trang",
+              "desc": "Bánh tráng kết hợp sốt me chua ngọt, hành phi và đậu phộng, mang đến hương vị hấp dẫn",
+              "image": "https://i.postimg.cc/rybj2b80/c211adfd-5867-458e-9089-67e91cfd5d67.png"
+            }
+          ]
+        };
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const brand = jsonData.brand;
+
+            document.title = `${brand.name} - ${brand.slogan}`;
+            document.getElementById('nav-brand-name').textContent = brand.name;
+            document.getElementById('brand-name').textContent = brand.name;
+            document.getElementById('brand-slogan').textContent = brand.slogan;
+            document.getElementById('brand-about').textContent = brand.aboutShort;
+            document.getElementById('banner-img').src = brand.bannerImg;
+
+            document.getElementById('footer-address').textContent += brand.address;
+            document.getElementById('footer-hours').textContent += brand.hours;
+            document.getElementById('footer-phone').textContent += brand.phone;
+            document.getElementById('footer-email').textContent += brand.email;
+
+            const categoryContainer = document.getElementById('category-container');
+            jsonData.categories.sort((a, b) => a.order - b.order).forEach(cat => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `
+                    <img src="${cat.image}" alt="${cat.name}">
+                    <div class="card-body">
+                        <h3 class="card-title">${cat.name}</h3>
+                        <p class="card-desc">${cat.desc}</p>
+                    </div>
+                `;
+                categoryContainer.appendChild(card);
+            });
+
+            const productContainer = document.getElementById('product-container');
+            jsonData.products.forEach(prod => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `
+                    <img src="${prod.image}" alt="${prod.name}">
+                    <div class="card-body">
+                        <h3 class="card-title">${prod.name}</h3>
+                        <p class="card-desc">${prod.desc}</p>
+                    </div>
+                `;
+                productContainer.appendChild(card);
+            });
+
+            const policyContainer = document.getElementById('policy-container');
+            const policyTitleMap = {
+                shipping: "Chính Sách Vận Chuyển",
+                return: "Chính Sách Đổi Trả",
+                privacy: "Bảo Mật Thông Tin",
+                terms: "Điều Khoản Dịch Vụ"
+            };
+
+            for (const [key, value] of Object.entries(brand.policies)) {
+                const card = document.createElement('div');
+                card.className = 'policy-card';
+                card.innerHTML = `
+                    <h4>${policyTitleMap[key] || key}</h4>
+                    <p style="font-size: 0.9rem; color: #555;">${value}</p>
+                `;
+                policyContainer.appendChild(card);
+            }
+        });
+    </script>
+</body>
+</html>
